@@ -1,0 +1,20 @@
+services:
+  orbit:
+    build: .
+    container_name: orbit
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en el archivo .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      ICE_SERVERS: ${ICE_SERVERS:-}
+    volumes:
+      - orbit-data:/app/server/data
+      - orbit-uploads:/app/server/uploads
+
+volumes:
+  orbit-data:
+  orbit-uploads:

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Builds
+dist/
+**/dist/
+server/dist/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+
+# Runtime data
+server/data/*
+!server/data/.gitkeep
+server/uploads/*
+!server/uploads/.gitkeep
+server/.env
+*.db
+*.db-shm
+*.db-wal
+
+# Local
+.env.local
+.DS_Store
+Thumbs.db
+npm-debug.log*
